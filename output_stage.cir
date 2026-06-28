@@ -1,0 +1,123 @@
+* AD9744 Output Stage Simulation
+* Matches component values from output.kicad_sch:
+*   U3  OPA354  SOT-23-5
+*   R9  25R     IOUTA load (compliance clamp)
+*   R10 25R     IOUTB load (compliance clamp)
+*   R11 225R    IOUT+ series input resistor
+*   R12 225R    IOUT- series input resistor
+*   R13 500R    feedback
+*   R14 1k      level-shift to +3.3VA
+*   C15 10pF    input filter cap
+*
+* Topology: differential output per AD9744 datasheet Fig. 36
+*   R13 (500R) feeds back from VOUT to "-" (pin 4) — negative feedback
+*   R14 (1k)   level-shifts "+" (pin 3) to ~AVDD/2 for single supply
+* ------------------------------------------------------------------
+
+.title AD9744 Output Stage — 10 MHz DDS output
+
+* ----------------------------------------------------------------
+* Supplies
+* ----------------------------------------------------------------
+VVCC  vcc  0  DC 3.3
+
+* ----------------------------------------------------------------
+* DAC current sources  (IOUTFS = 20 mA)
+* IOUTA = 10 mA + 10 mA * sin(2π × 10 MHz × t)   (mid-scale sine)
+* IOUTB = 10 mA - 10 mA * sin(2π × 10 MHz × t)   (complementary)
+* AC params used for .ac sweep (differential drive)
+* ----------------------------------------------------------------
+IIOUTA  0  iouta  DC 10m  AC 10m  SIN(10m 10m 10Meg 0 0)
+IIOUTB  0  ioutb  DC 10m  AC -10m SIN(10m -10m 10Meg 0 0)
+
+* ----------------------------------------------------------------
+* Schematic components (values exactly from output.kicad_sch)
+* ----------------------------------------------------------------
+
+* Load resistors — hold IOUTA/IOUTB compliance within 0.5 V
+R9   iouta  0      25
+
+R10  ioutb  0      25
+
+* Input filter cap (across DAC output nodes, per C15)
+C15  iouta  ioutb  10p
+
+* Series input resistors
+R11  iouta  node_inv   225
+R12  ioutb  node_ninv  225
+
+* Feedback (R13) to inverting "-" input — CORRECTED from schematic
+R13  vout   node_inv   500
+
+* Level-shift to +3.3VA on non-inverting "+" input
+R14  vcc    node_ninv  1k
+
+* ----------------------------------------------------------------
+* Op-amp U3 — OPA354, single 3.3 V supply
+* Subcircuit order: +in  -in  out  vcc  vee
+* ----------------------------------------------------------------
+XU3  node_ninv  node_inv  vout  vcc  0  opa354
+
+* ----------------------------------------------------------------
+* Output load (scope probe / downstream input impedance)
+* ----------------------------------------------------------------
+Rload  vout  0  100k
+
+* ================================================================
+* OPA354 behavioral subcircuit
+* GBW = 250 MHz, single supply, RRIO (~50 mV from rails)
+* Single-pole dominant-pole model
+* ================================================================
+.subckt opa354  inp  inn  out  vcc  vee
+*
+Rin   inp  inn   1Meg
+*
+* Transconductance + integrating cap → single-pole open-loop response
+* GBW = Gm / (2π × Ci)
+* Gm = 10 mA/V, Ri = 10 MΩ → A0 = 100 dB, fp = 2.5 kHz
+* Ci = Gm/(2π×GBW) = 0.01/(2π×250e6) = 6.37 pF  → GBW = 250 MHz
+Gm1   0    int1  inp  inn  10m
+Ri1   int1  0    10Meg       ; DC gain = Gm × Ri = 100 dB
+Ci1   int1  0    6.37p       ; GBW = 10m/(2π×6.37p) = 250 MHz
+*
+* Output stage: unity buffer + RRIO rail clamp (50 mV headroom)
+Bout  int2  0  V = min(v(vcc)-50m, max(v(vee)+50m, v(int1)))
+Rout  int2  out  10
+*
+.ends opa354
+
+* ================================================================
+* Analyses
+* ================================================================
+
+* DC operating point (midscale: IOUTA = IOUTB = 10 mA)
+.op
+
+* Transient: 5 cycles at 10 MHz  (step = 500 ps, stop = 500 ns)
+.tran 500p 500n UIC
+
+* AC sweep: 10 kHz → 500 MHz, 100 points/decade
+.ac dec 100 10k 500Meg
+
+* ================================================================
+* Interactive control block (run with: ngspice output_stage.cir)
+* ================================================================
+.control
+
+  echo "--- DC operating point ---"
+  op
+  print V(vout) V(node_inv) V(node_ninv) V(iouta) V(ioutb)
+
+  echo ""
+  echo "--- Transient: 10 MHz output ---"
+  tran 500p 500n
+  wrdata tran.txt V(vout) V(iouta) V(ioutb)
+
+  echo ""
+  echo "--- AC frequency response ---"
+  ac dec 100 10k 500Meg
+  wrdata ac.txt vdb(vout)
+
+.endc
+
+.end
