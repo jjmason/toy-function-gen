@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "2026-06-26_05-04-15")(type "KiCad")(uri "${KIPRJMOD}/libs/symbols/2026-06-26_05-04-15.kicad_sym")(options "")(descr ""))
+  (lib (name "PCM_JLCPCB-Crystals")(type "KiCad")(uri "${KIPRJMOD}/libs/symbols/JLCPCB-Crystals.kicad_sym")(options "")(descr ""))
+)

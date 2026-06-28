@@ -1032,7 +1032,7 @@
 			(uuid "6915b035-3dab-432f-935e-67b4ad22d74d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/CRYSTAL-SMD_L5.0-W3.2.step"
+		(model "${KIPRJMOD}/libs/3dmodels/JLCPCB.3dshapes/CRYSTAL-SMD_L5.0-W3.2.step"
 			(offset
 				(xyz 0 0 0)
 			)

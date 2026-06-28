@@ -2505,12 +2505,13 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "3V3"
-			(at 82.55 38.1 0)
+		(property "Value" "+3V3"
+			(at 85.09 41.9099 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
