@@ -1199,26 +1199,8 @@
 						)
 					)
 				)
-				(pin output line
-					(at 12.7 0 180)
-					(length 2.54)
-					(name "SW"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 				(pin passive line
-					(at 12.7 -2.54 180)
+					(at 12.7 0 180)
 					(length 2.54)
 					(hide yes)
 					(name "SW"
@@ -1237,7 +1219,7 @@
 					)
 				)
 				(pin passive line
-					(at 12.7 -2.54 180)
+					(at 12.7 0 180)
 					(length 2.54)
 					(hide yes)
 					(name "SW"
@@ -1248,6 +1230,24 @@
 						)
 					)
 					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 12.7 0 180)
+					(length 2.54)
+					(name "SW"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2445,6 +2445,16 @@
 		)
 		(uuid "032dda57-2bf8-4edb-90d5-0be4f0145ead")
 	)
+	(label "SW"
+		(at 194.31 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9a43b9bb-33ad-4e47-9167-b1f26f36d049")
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 34.29 80.01 0)
@@ -3296,7 +3306,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_01005_0402Metric"
+		(property "Footprint" "Inductor_SMD:L_1008_2520Metric"
 			(at 88.9 131.318 90)
 			(effects
 				(font
@@ -4042,7 +4052,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_Elec_4x5.4"
+		(property "Footprint" "Capacitor_Tantalum_SMD:CP_EIA-1608-08_AVX-J"
 			(at 218.1352 88.9 0)
 			(effects
 				(font

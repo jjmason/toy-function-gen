@@ -3531,12 +3531,6 @@
 		(uuid "150cd16f-fdb0-4c42-b004-5b4e11224e61")
 	)
 	(junction
-		(at 107.95 26.67)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "15589321-77e1-4a2c-905c-fc2193c4511f")
-	)
-	(junction
 		(at 22.86 34.29)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3577,12 +3571,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "70feb0e5-7863-49aa-8b72-17d362fbcb0c")
-	)
-	(junction
-		(at 107.95 34.29)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "763b606b-c537-46d2-96cb-cf7e98574238")
 	)
 	(junction
 		(at 80.01 34.29)
@@ -3729,6 +3717,10 @@
 	(no_connect
 		(at 163.83 109.22)
 		(uuid "2054620b-9780-48a8-bae4-1cde7d87888e")
+	)
+	(no_connect
+		(at 163.83 157.48)
+		(uuid "24a78087-72e0-40c3-a1b5-5daf6055ec21")
 	)
 	(no_connect
 		(at 118.11 86.36)
@@ -4076,7 +4068,7 @@
 	)
 	(wire
 		(pts
-			(xy 107.95 26.67) (xy 120.65 26.67)
+			(xy 93.98 26.67) (xy 120.65 26.67)
 		)
 		(stroke
 			(width 0)
@@ -4106,7 +4098,7 @@
 	)
 	(wire
 		(pts
-			(xy 107.95 34.29) (xy 120.65 34.29)
+			(xy 93.98 34.29) (xy 120.65 34.29)
 		)
 		(stroke
 			(width 0)
@@ -4406,26 +4398,6 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 34.29) (xy 107.95 34.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d40a9633-94f4-4adb-9bcd-410b46770d9e")
-	)
-	(wire
-		(pts
-			(xy 93.98 26.67) (xy 107.95 26.67)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d43ac4b0-35df-4ea9-aa17-258af6910870")
-	)
-	(wire
-		(pts
 			(xy 118.11 162.56) (xy 99.06 162.56)
 		)
 		(stroke
@@ -4533,16 +4505,6 @@
 			(justify right bottom)
 		)
 		(uuid "241d54be-0b2e-442e-9de6-9ce485aca5b9")
-	)
-	(label "FMC.~{E1}"
-		(at 163.83 157.48 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "28edb05f-30c9-41be-b421-ab3d85c7dbc1")
 	)
 	(label "FMC.D2"
 		(at 118.11 119.38 180)
@@ -6642,76 +6604,6 @@
 			(project "dds3"
 				(path "/3f5b7db1-666a-49db-a709-69df5d2784ff/9a518353-2d65-42f4-b6a4-5f3d0f4d58c5"
 					(reference "#PWR09")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 107.95 30.48 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "989fea48-6700-47c6-83fd-bdbef231de7f")
-		(property "Reference" "C8"
-			(at 111.76 29.2099 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100nF"
-			(at 111.76 31.7499 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 108.9152 34.29 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 107.95 30.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 107.95 30.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "5b7a5c63-7e2a-49b9-bb2a-78bf2933479f")
-		)
-		(pin "2"
-			(uuid "63dfe920-7dfe-4cb8-93e7-0946657e374a")
-		)
-		(instances
-			(project "dds3"
-				(path "/3f5b7db1-666a-49db-a709-69df5d2784ff/9a518353-2d65-42f4-b6a4-5f3d0f4d58c5"
-					(reference "C8")
 					(unit 1)
 				)
 			)
